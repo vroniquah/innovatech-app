@@ -1,0 +1,39 @@
+version: '3.8'
+
+services:
+  # 1. BASE DE DATOS 
+  db:
+    image: mysql:8.4.9-oracle
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: tiendadb
+    ports:
+      - "3306:3306"
+    volumes:
+      - db_data:/var/lib/mysql
+
+  # 2. BACKEND (Spring Boot)
+  backend:
+    build: 
+      context: ./back-ventas_SpringBoot
+    ports:
+      - "8080:8080"
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:mysql://db:3306/tiendadb?allowPublicKeyRetrieval=true&useSSL=false
+      - SPRING_DATASOURCE_USERNAME=root
+      - SPRING_DATASOURCE_PASSWORD=rootpassword
+    depends_on:
+      - db
+
+  # 3. FRONTEND (Despacho)
+  frontend:
+    build: 
+      context: ./front_despacho # 
+    ports:
+      - "80:8080" # El puerto 80 es el estándar de internet
+    depends_on:
+      - backend
+
+volumes:
+  db_data:
