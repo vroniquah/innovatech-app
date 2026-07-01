@@ -16,7 +16,7 @@ services:
   # 2. BACKEND (Spring Boot)
   backend:
     build: 
-      context: ./back-ventas_SpringBoot
+      context: ./back-Ventas_SpringBoot
     ports:
       - "8080:8080"
     environment:
@@ -29,7 +29,7 @@ services:
   # 3. FRONTEND (Despacho)
   frontend:
     build: 
-      context: ./front_despacho # 
+      context: ./front_despacho 
     ports:
       - "80:8080" # El puerto 80 es el estándar de internet
     depends_on:
